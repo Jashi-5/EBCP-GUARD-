@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EBCP-Guard: Privacy Gateway</title>
+  <meta name="description" content="EBCP-Guard finds sensitive data in each API request and protects it before it travels.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/static/fonts/DanhDa-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/shared.css">
+  <link rel="stylesheet" href="/static/story.css">
+  <link rel="stylesheet" href="/static/vendor/top-dock.css">
+</head>
+<body class="s-ink" id="top">
+  <a class="skip" href="#break">Skip to the live attacks</a>
+
+  <div class="animated-top-dock-component atd-modern">
+    <header class="atd-modern__bar">
+      <a class="atd-modern__brand" href="#top" aria-label="EBCP-Guard">
+        <span class="atd-modern__mark" aria-hidden="true"><i class="crest"></i></span>
+        <span class="atd-modern__word">EBCP-Guard</span>
+      </a>
+      <nav class="atd-modern__dock" aria-label="Primary" data-dock-state="idle" data-dock-max="0.00">
+        <a class="atd-modern__item" data-dock-item href="#problem" aria-label="Problem"><span class="atd-modern__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.9 14.1 5v6L8 14.1 1.9 11V5z" /><path d="M1.9 5 8 8.1 14.1 5M8 8.1v6" /></svg></span><span>Problem</span></a>
+        <a class="atd-modern__item" data-dock-item href="#gateway" aria-label="Gateway"><span class="atd-modern__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.9 14.4 5.6 8 9.3 1.6 5.6z" /><path d="m2.6 8 5.4 3.1L13.4 8M2.6 10.7 8 13.8l5.4-3.1" /></svg></span><span>Gateway</span></a>
+        <a class="atd-modern__item" data-dock-item href="#break" aria-label="Attacks"><span class="atd-modern__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.5" /><circle cx="12.5" cy="3.5" r="1.5" /><circle cx="12.5" cy="12.5" r="1.5" /><path d="M4.5 7.3 11 4.2M4.5 8.7l6.5 3.1" /></svg></span><span>Attacks</span></a>
+        <a class="atd-modern__item" data-dock-item href="#reveal" aria-label="Access"><span class="atd-modern__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="5.2" cy="6.2" r="2.7" /><path d="m7.2 8.2 5.9 5.1M10.2 10.8l1.5-1.5M12 12.4l1.4-1.4" /></svg></span><span>Access</span></a>
+        <a class="atd-modern__item" data-dock-item href="#logs" aria-label="Record"><span class="atd-modern__icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.9" /><path d="M8 4.6V8l2.4 1.5" /></svg></span><span>Record</span></a>
+      </nav>
+      <div class="atd-modern__actions">
+        <a class="atd-modern__ghost" href="/docs">API docs</a>
+        <a class="atd-modern__cta" href="/app" aria-label="Try Now">
+          <span>Try Now</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8h9.1M8.6 4.3 12.4 8l-3.8 3.7" /></svg>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <noscript><p class="noscript">The story reads without JavaScript, but the live demos need it.</p></noscript>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="hero s-ink">
+      <h1 data-split>What leaves your API <mark>shouldn’t be</mark> what went in.</h1>
+      <p class="lede">EBCP-Guard sits in front of your services, finds sensitive data in each request, and protects it before it travels.</p>
+      <div class="ring-stage">
+        <ul class="ring" role="list" tabindex="0" aria-label="Eight kinds of sensitive data, before and after masking">
+          <li class="qcard" style="--i:0"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">Email</p><p class="qval mono">rohan.gupta@example.in</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">Email</p><p class="qval mono">r*********a@example.in</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:1"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">Phone</p><p class="qval mono">+919876543210</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">Phone</p><p class="qval mono">+91XXXXXX3210</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:2"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">PAN</p><p class="qval mono">ABCPE1234F</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">PAN</p><p class="qval mono">ABCPE****F</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:3"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">Account number</p><p class="qval mono">123456789012</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">Account number</p><p class="qval mono">********9012</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:4"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">Aadhaar</p><p class="qval mono">4567 8901 2345</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">Aadhaar</p><p class="qval mono">XXXX XXXX 2345</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:5"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">UPI ID</p><p class="qval mono">rohan@okhdfc</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">UPI ID</p><p class="qval mono">r***n@okhdfc</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:6"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">IFSC</p><p class="qval mono">HDFC0001234</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">IFSC</p><p class="qval mono">HDFC*******</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+          <li class="qcard" style="--i:7"><div class="qinner"><div class="qface qfront s-ember"><i class="crest"></i><p class="qcap">Card number</p><p class="qval mono">4111 1111 1111 1111</p><span class="qpill">Raw</span><p class="qfoot">What went in</p></div><div class="qface qback s-baby"><i class="crest"></i><p class="qcap">Card number</p><p class="qval mono">XXXX XXXX XXXX 1111</p><span class="qpill">Masked</span><p class="qfoot">What leaves</p></div></div></li>
+        </ul>
+      </div>
+      <article class="qcard-one s-baby">
+        <i class="crest"></i>
+        <p class="qcap">Output of the real masking code</p>
+        <h2 class="qone-title">Same data. Safe to travel.</h2>
+        <p>All made-up values. The gateway can also tokenize, encrypt or block.</p>
+        <p class="qfoot">Next: why one request isn’t the whole story</p>
+      </article>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section id="problem" class="chapter s-ink">
+      <div class="label-row"><span>About the problem</span><span>Chapter 01</span></div>
+      <h2>No single request looks dangerous. <mark>Together, they are.</mark></h2>
+      <ol class="rows">
+        <li class="row">
+          <span class="row-num mono">01</span>
+          <h3>Data ends up in logs</h3>
+          <p>Names, emails and account numbers get written to logs in plain text. Anyone who can read the logs can read the data.</p>
+        </li>
+        <li class="row">
+          <span class="row-num mono">02</span>
+          <h3>Hashes can be guessed</h3>
+          <p>Hash a phone number without a secret key, and an attacker can try every number until one matches.</p>
+        </li>
+        <li class="row">
+          <span class="row-num mono">03</span>
+          <h3>Exposure adds up</h3>
+          <p>Each request reveals a little. Across many requests, the same customer becomes identifiable.</p>
+        </li>
+      </ol>
+
+      <div class="expo" id="expo">
+        <p class="expo-score" id="expo-score" aria-hidden="true">0.563</p>
+        <div class="phone">
+          <div class="phone-screen s-pale">
+            <div class="phone-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+            <p class="phone-logo">EBCP-Guard</p>
+            <p class="phone-title">One customer, four requests</p>
+            <ol class="expo-list" id="expo-list">
+            <li data-risk="0.225"><span class="er-name">Request 1</span><span class="chip chip-ALLOW">ALLOW</span><small class="mono er-type">TRANSACTION_AMOUNT</small><b class="mono er-score">0.225</b></li>
+            <li data-risk="0.3225"><span class="er-name">Request 2</span><span class="chip chip-MASK">MASK</span><small class="mono er-type">IP_ADDRESS</small><b class="mono er-score">0.3225</b></li>
+            <li data-risk="0.361"><span class="er-name">Request 3</span><span class="chip chip-MASK">MASK</span><small class="mono er-type">ACCOUNT_NUMBER</small><b class="mono er-score">0.361</b></li>
+            <li data-risk="0.4335"><span class="er-name">Request 4</span><span class="chip chip-MASK">MASK</span><small class="mono er-type">EMAIL</small><b class="mono er-score">0.4335</b></li>
+            </ol>
+            <div class="expo-total" id="expo-total" data-risk="0.563"><span class="er-name">Judged together</span><span class="chip chip-TOKENIZE">TOKENIZE</span><small class="mono er-type">HIGH RISK</small><b class="mono er-score">0.563</b></div>
+            <div class="phone-tabs" aria-hidden="true"><span class="on">Gateway</span><span>Attacks</span><span>Logs</span></div>
+          </div>
+        </div>
+        <div class="expo-rule"></div>
+        <div class="expo-text">
+          <p><strong>Judged one at a time, these requests look fine.</strong> The first is allowed and the next three only get masked.</p>
+          <p id="expo-note">The gateway remembers what this customer has already exposed. Added together, the score reaches high risk and the decision changes to TOKENIZE. These scores are from the cumulative exposure attack in the test reports.</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        <p class="formula-line mono">R(t) = αS(t) + βC(t) + γL(t) + δD(t)</p>
+        <dl>
+          <div><dt class="mono">S</dt><dd>How sensitive this payload is</dd></div>
+          <div><dt class="mono">C</dt><dd>How much of this customer has already been exposed</dd></div>
+          <div><dt class="mono">L</dt><dd>How easily the identifiers can be linked together</dd></div>
+          <div><dt class="mono">D</dt><dd>How risky the destination is</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. GATEWAY -->
+    <section id="gateway" class="s-ink">
+      <div class="walk chapter s-ink" data-walk>
+        <div class="label-row"><span>About the gateway</span><span>Chapter 02</span></div>
+        <h2>One request. <mark>Nine steps.</mark></h2>
+        <div class="walk-grid">
+          <ol class="stages">
+            <li><strong>Input normalization</strong><span>The request is parsed into a form every later step can read.</span><code>{ "email": "rohan.gupta@example.in", "account_number": "123456789012" }</code></li>
+            <li><strong>Sensitive data detection</strong><span>Anchored patterns and validators look for PAN, Aadhaar, IFSC, UPI and more.</span><code>EMAIL  rohan.gupta@example.in
+ACCOUNT_NUMBER  123456789012</code></li>
+            <li><strong>Sensitivity classification</strong><span>The payload gets a class from S0 (harmless) to S4 (most sensitive).</span><code>class S3</code></li>
+            <li><strong>Purpose classification</strong><span>Why is this data moving? One of 8 purposes.</span><code>PAYMENT_PROCESSING</code></li>
+            <li><strong>Exposure scoring</strong><span>This request is scored together with what the customer has already exposed.</span><code>R(t) = αS(t) + βC(t) + γL(t) + δD(t)</code></li>
+            <li><strong>Policy decision</strong><span>Each value gets an action: allow, mask, tokenize, encrypt or block.</span><code>ENCRYPT</code></li>
+            <li><strong>Cryptographic protection</strong><span>Keys are derived per tenant and purpose. AES-256-GCM, HMAC or masking is applied.</span><code>AES-256-GCM with a fresh 96-bit nonce</code></li>
+            <li><strong>Protected output</strong><span>The service downstream receives this instead of the original.</span><code>{ "email": "[ENCRYPTED:AES256GCM_…]", "account_number": "[ENCRYPTED:AES256GCM_…]" }</code></li>
+            <li><strong>Audit record</strong><span>Types and decisions are recorded in a hash chain. Original values are not.</span><code>H(i) = HMAC-SHA-256( key, H(i-1) || event )</code></li>
+          </ol>
+          <div class="phone stage-screen" aria-hidden="true">
+            <div class="phone-screen s-pale">
+              <div class="phone-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+              <div class="stage-top"><p class="phone-logo">EBCP-Guard</p><p class="stage-count mono"></p></div>
+              <p class="phone-title stage-name"></p>
+              <div class="stage-panel" hidden><div class="stage-card s-ink mono">POST /api/v1/payments</div><div class="sp-stack"><span>Destination</span><b class="mono">internal_payment</b></div><div class="sp-row"><span>Fields read</span><b class="mono">2</b></div><div class="sp-stack"><span>email</span><b class="mono">rohan.gupta@example.in</b></div><div class="sp-stack"><span>account_number</span><b class="mono">123456789012</b></div></div>
+              <div class="stage-panel" hidden><div class="stage-card s-ink mono">2 sensitive values found</div><div class="sp-stack"><span>EMAIL</span><b class="mono">rohan.gupta@example.in</b></div><div class="sp-row"><span>Regex, validated</span><b class="mono">99%</b></div><div class="sp-stack"><span>ACCOUNT_NUMBER</span><b class="mono">123456789012</b></div><div class="sp-row"><span>Regex, validated</span><b class="mono">68%</b></div></div>
+              <div class="stage-panel" hidden><div class="sp-ladder"><div class="sp-rung"><b class="mono">S0</b><span>Public</span></div><div class="sp-rung"><b class="mono">S1</b><span>Internal</span></div><div class="sp-rung"><b class="mono">S2</b><span>Personal</span></div><div class="sp-rung on"><b class="mono">S3</b><span>Highly sensitive</span></div><div class="sp-rung"><b class="mono">S4</b><span>Critical identity</span></div></div><div class="sp-group"><div class="sp-row"><span>Class</span><b class="mono">S3</b></div><div class="sp-row"><span>Confidence</span><b class="mono">71.4%</b></div><div class="sp-row"><span>S(t) score</span><b class="mono">0.72</b></div><div class="sp-row"><span>Flagged for review</span><b class="mono">Yes</b></div></div></div>
+                            <div class="stage-panel" hidden><div class="sp-group"><div class="sp-row"><span>Confidence</span><b class="mono">82.9%</b></div><i class="sp-meter" style="--v:.829"></i></div><div class="sp-ladder"><div class="sp-rung on"><b class="mono">PAYMENT_PROCESSING</b></div><div class="sp-rung"><b class="mono">FRAUD_DETECTION</b></div><div class="sp-rung"><b class="mono">CUSTOMER_SUPPORT</b></div><div class="sp-rung"><b class="mono">ANALYTICS</b></div><div class="sp-rung"><b class="mono">MARKETING</b></div><div class="sp-rung"><b class="mono">AUTHENTICATION</b></div><div class="sp-rung"><b class="mono">REPORTING</b></div><div class="sp-rung"><b class="mono">OTHER</b></div></div></div>
+              <div class="stage-panel" hidden><div class="stage-card s-ink mono">R(t) = αS(t) + βC(t) + γL(t) + δD(t)</div><div class="sp-score"><span>S Sensitivity</span><span class="mono">× .35</span><b class="mono">0.72</b><i class="sp-meter" style="--v:0.72"></i></div><div class="sp-score"><span>C History</span><span class="mono">× .30</span><b class="mono">0.00</b><i class="sp-meter" style="--v:0"></i></div><div class="sp-score"><span>L Linkability</span><span class="mono">× .20</span><b class="mono">1.00</b><i class="sp-meter" style="--v:1"></i></div><div class="sp-score"><span>D Destination</span><span class="mono">× .15</span><b class="mono">0.05</b><i class="sp-meter" style="--v:0.05"></i></div><div class="sp-row"><span>R(t), MEDIUM</span><b class="mono">0.4595</b></div><p class="sp-label">C is 0: this customer had no earlier requests.</p></div>
+              <div class="stage-panel" hidden><div class="sp-ladder"><div class="sp-rung"><b class="mono">ALLOW</b><span></span></div><div class="sp-rung"><b class="mono">MASK</b><span></span></div><div class="sp-rung"><b class="mono">TOKENIZE</b><span></span></div><div class="sp-rung on"><b class="mono">ENCRYPT</b><span></span></div><div class="sp-rung"><b class="mono">BLOCK</b><span></span></div></div><div class="sp-group"><div class="sp-row"><span>Email</span><span class="chip chip-ENCRYPT">ENCRYPT</span></div><div class="sp-row"><span>Account number</span><span class="chip chip-ENCRYPT">ENCRYPT</span></div><div class="sp-row"><span>Risk</span><b class="mono">0.4595 MEDIUM</b></div><div class="sp-row"><span>Flagged for review</span><b class="mono">Yes</b></div></div></div>
+              <div class="stage-panel" hidden><div class="stage-card s-ink mono">AES-256-GCM, 96-bit nonce</div><div class="sp-group"><p class="sp-label">Key chain (HKDF-SHA-256)</p><div class="sp-ladder"><div class="sp-rung"><b class="mono">Master</b><span></span></div><div class="sp-rung"><b class="mono">Tenant</b><span></span></div><div class="sp-rung"><b class="mono">Purpose</b><span></span></div><div class="sp-rung on"><b class="mono">Epoch</b><span></span></div></div></div><div class="sp-row"><span>email</span><b class="mono">2d061c9b…</b></div><div class="sp-row"><span>account_number</span><b class="mono">30739871…</b></div></div>
+              <div class="stage-panel" hidden><p class="sp-label">Went in</p><div class="sp-stack"><span>email</span><b class="mono sp-gone">rohan.gupta@example.in</b></div><div class="sp-stack"><span>account_number</span><b class="mono sp-gone">123456789012</b></div><p class="sp-label">Goes out</p><div class="stage-card s-ink mono">"email": "[ENCRYPTED: AES256GCM_2d06…]"</div><div class="stage-card s-ink mono">"account_number": "[ENCRYPTED: AES256GCM_3073…]"</div></div>
+              <div class="stage-panel" hidden><div class="stage-card s-ink mono">H(i) = HMAC-SHA-256(key, H(i-1) || event)</div><div class="sp-row"><span>Event</span><b class="mono">da7e540b…</b></div><div class="sp-row"><span>Hash</span><b class="mono">01cd9f0f…2b5a</b></div><div class="sp-row"><span>Decision</span><b class="mono">ENCRYPT</b></div><div class="sp-row"><span>Risk</span><b class="mono">0.4595</b></div><div class="sp-stack"><span>Types</span><b class="mono">EMAIL, ACCOUNT_NUMBER</b></div><div class="sp-row"><span>Original values</span><b class="mono">Not stored</b></div></div>
+              <p class="stage-note">Synthetic data, one real run.</p>
+              <div class="phone-tabs" aria-hidden="true"><span class="on">Gateway</span><span>Attacks</span><span>Logs</span></div>
+            </div>
+          </div>
+          <div class="stage-side" aria-hidden="true"><p class="stage-num"></p><p class="stage-explain"></p></div>
+        </div>
+      </div>
+
+      <div class="totem chapter" id="answers">
+        <div class="label-row"><span>Five possible answers</span><span class="mono" id="totem-index">(3)</span></div>
+        <div class="totem-stage" aria-hidden="true">
+          <p class="totem-name" data-totem-name>TOKENIZE</p>
+          <div class="coin"><i></i><i></i><i></i><i></i><i></i><i></i><b class="coin-face"><i class="crest"></i></b><b class="coin-face coin-back"><i class="crest"></i></b></div>
+          <p class="totem-name totem-line" data-totem-name>TOKENIZE</p>
+        </div>
+        <div class="totem-body">
+          <h3 id="totem-title">Tokenized</h3>
+          <div>
+            <p id="totem-text">Sensitive values became tokens tied to this tenant, purpose and time period. Tokens cannot be reversed without the secret key.</p>
+            <p class="totem-ex mono"><span id="totem-in">+919876543210</span> → <span id="totem-out">PHONE_861bccd30551160b6beae1</span></p>
+            <p class="note">Example output. Real tokens depend on the server's secret key.</p>
+            <div class="totem-chips" role="group" aria-label="Policy actions">
+              <button type="button" class="btn btn-ghost" data-action="ALLOW" aria-pressed="false">Allow</button>
+              <button type="button" class="btn btn-ghost" data-action="MASK" aria-pressed="false">Mask</button>
+              <button type="button" class="btn btn-ghost" data-action="TOKENIZE" aria-pressed="true">Tokenize</button>
+              <button type="button" class="btn btn-ghost" data-action="ENCRYPT" aria-pressed="false">Encrypt</button>
+              <button type="button" class="btn btn-ghost" data-action="BLOCK" aria-pressed="false">Block</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BREAK IT -->
+    <section id="break" class="chapter s-ink">
+      <div class="label-row"><span>About the attacks</span><span>Chapter 03</span></div>
+      <h2>Go on. <mark>Try to get it out.</mark></h2>
+      <dl class="score" id="score" aria-live="polite">
+        <div class="s-baby"><dd class="mono" data-score="PROTECTED">–</dd><dt>Protected</dt></div>
+        <div class="s-air"><dd class="mono" data-score="PARTIAL">–</dd><dt>Partly got through</dt></div>
+        <div class="s-ember"><dd class="mono" data-score="VULNERABLE">–</dd><dt>Got through</dt></div>
+      </dl>
+      <p class="note" id="score-note">Running all 8 attacks against the live server…</p>
+
+      <div class="break-grid">
+        <ul class="attacks" id="attacks" role="list"></ul>
+        <div class="phone break-phone">
+          <div class="phone-screen s-pale">
+            <div class="phone-status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+            <p class="phone-logo">EBCP-Guard</p>
+            <p class="phone-title" id="phone-title">Pick an attack</p>
+            <ol class="live-stages" id="live-stages" aria-live="polite" tabindex="0" data-lenis-prevent></ol>
+            <div class="phone-sheet s-ink" id="phone-sheet" role="status" hidden>
+              <span class="grabber"></span>
+              <span id="ps-chip"></span>
+              <p class="ps-title" id="ps-title"></p>
+              <button type="button" class="btn" id="ps-full">Full result</button>
+            </div>
+            <div class="phone-tabs" aria-hidden="true"><span class="on">Gateway</span><span>Attacks</span><span>Logs</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="own">
+        <h3>Try your own disguise</h3>
+        <p class="note">Hide a made-up value in this text and see whether the detector finds it.</p>
+        <label class="sr" for="own-input">Text to check</label>
+        <textarea id="own-input" class="field own-input" spellcheck="false" data-lenis-prevent>email = user[at]domain[dot]com</textarea>
+        <button type="button" class="btn" id="own-run">Did it catch that?</button>
+        <div id="own-result" class="own-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. REVEAL -->
+    <section id="reveal" class="chapter s-baby">
+      <div class="label-row"><span>About access</span><span>Chapter 04</span></div>
+      <h2>Encrypted isn’t lost. It’s locked.</h2>
+      <p class="lede">The right service can get a value back. Anyone else is refused, and every attempt is written down. Try it three ways: no key, a key without decrypt rights, then a key with them.</p>
+      <div id="reveal-mount"></div>
+      <p class="after-link"><a href="/app">See these attempts in the dashboard’s Logs tab</a></p>
+    </section>
+
+    <!-- 6. LOGS -->
+    <section id="logs" class="chapter s-ink sheet">
+      <div class="label-row"><span>About the record</span><span>Chapter 05</span></div>
+      <h2>The log knows what happened. <mark>It doesn’t know who.</mark></h2>
+      <div class="compare" id="log-compare">
+        <div><h3>An ordinary log</h3><p class="mono" id="log-baseline">Run by the plaintext log attack…</p></div>
+        <div><h3>With EBCP-Guard</h3><p class="mono" id="log-protected">Run by the plaintext log attack…</p></div>
+      </div>
+    </section>
+
+    <!-- 8. CTA -->
+    <section id="cta" class="cta s-ember">
+      <h2 data-cta>Now open it up.</h2>
+      <p class="lede">Every number on this page came from the running system or its test reports.</p>
+      <div class="cta-actions">
+        <a class="btn" href="/app">Try Now</a>
+        <a class="btn btn-ghost" href="/docs" id="docs-link">API docs</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot s-ink" id="site-foot">
+    <svg class="string" id="string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q50 50 100 50" vector-effect="non-scaling-stroke"/></svg>
+
+    <div class="mark-stage" id="mark-stage">
+      <p class="mark-word">EBCP-Guard</p>
+    </div>
+
+    <p class="foot">Demonstration uses synthetic data only.</p>
+  </footer>
+
+  <dialog class="sheet-dialog s-ink" id="attack-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <span id="sheet-chip"></span>
+      <button type="button" class="btn btn-ghost" id="sheet-close">Close</button>
+    </div>
+    <h3 id="sheet-title" tabindex="-1"></h3>
+    <p id="sheet-question" class="note"></p>
+    <div class="sheet-compare">
+      <div><h4>Without EBCP-Guard</h4><p id="sheet-baseline"></p></div>
+      <div><h4>With EBCP-Guard</h4><p id="sheet-guard"></p></div>
+    </div>
+    <div id="sheet-samples"></div>
+    <h4>What this means</h4>
+    <p id="sheet-explain"></p>
+  </dialog>
+
+  <a class="btn float-pill" href="/app">Try the live demo</a>
+
+  <script src="/static/vendor/gsap.min.js"></script>
+  <script src="/static/vendor/ScrollTrigger.min.js"></script>
+  <script src="/static/vendor/lenis.min.js"></script>
+  <script src="/static/vendor/top-dock.js"></script>
+  <script src="/static/shared.js"></script>
+  <script src="/static/story.js"></script>
+</body>
+</html>
